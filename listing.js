@@ -1,6 +1,8 @@
 const tuotteet = [
   { nimi: "Perunat", hinta: 2.5, varasto: 20 },
   { nimi: "Vihannekset", hinta: 3, varasto: 10 },
+  { nimi: "Maito", hinta: 1.1, varasto: 13 },
+  { nimi: "Naudanliha", hinta: 6.3, varasto: 3 },
   { nimi: "Kananmunat", hinta: 4, varasto: 11 },
   { nimi: "Marjat", hinta: 6, varasto: 6 }
 ];
