@@ -14,7 +14,7 @@ function nayta() {
   const teksti = haku.value.toLowerCase();
 
   const tulos = tuotteet
-    .filter(t => t.nimi.toLowerCase().includes(teksti))
+    .filter(t => t.nimi.toLowerCase().includes(teksti) || String(t.hinta).includes(teksti.replace(",", ".")))
     .sort((a, b) =>
       lajittelu.value === "hinta " ? a.hinta - b.hinta : a.nimi.localeCompare(b.nimi)
     );
