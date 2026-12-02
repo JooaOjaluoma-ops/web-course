@@ -8,6 +8,10 @@ const tuotteet = [
   { nimi: "Marjat", hinta: 6, varasto: 6 }
 ];
 
+function stock_low(tuote) {
+  return tuote.stock <= 3;
+}
+
 const haku = document.getElementById("haku");
 const lajittelu = document.getElementById("lajittelu");
 const lista = document.getElementById("lista");
@@ -15,7 +19,6 @@ const tila = document.getElementById("tila");
 
 function nayta() {
   const teksti = haku.value.toLowerCase();
-
   const tulos = tuotteet
     .filter(t => t.nimi.toLowerCase().includes(teksti) || String(t.hinta).includes(teksti.replace(",", ".")))
     .sort((a, b) =>
@@ -30,7 +33,9 @@ function nayta() {
     lista.appendChild(li);
 }
     const li = document.createElement("li");
-    li.textContent = t.nimi + ", " + t.hinta + "€, " + (t.varasto > 0 ? "varastossa " : "loppu");
+    li.textContent = t.nimi + ", " + t.hinta + "€, " +
+  (t.stock === 0 ? "LOPPU" :
+   stock_low(t) ? "VARASTO VÄHISSÄ" : "Varastossa");
     lista.appendChild(li);
   });
 
