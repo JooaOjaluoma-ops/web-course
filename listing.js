@@ -15,7 +15,7 @@ function nayta() {
   const teksti = haku.value.toLowerCase();
 
   const tulos = tuotteet
-    .filter(t => t.nimi.toLowerCase().includes(teksti)
+    .filter(t => t.nimi.toLowerCase().includes(teksti))
     .sort((a, b) =>
       lajittelu.value === "hinta" ? a.hinta - b.hinta : a.nimi.localeCompare(b.nimi)
     );
@@ -23,7 +23,7 @@ function nayta() {
   lista.innerHTML = "";
   tulos.forEach(t => {
     const li = document.createElement("li");
-    li.textContent = t.nimi + "," + t.hinta + "€, " + {t.varasto > 0 ? "varastossa" : "loppu"};
+    li.textContent = t.nimi + "," + t.hinta + "€, " + (t.varasto > 0 ? "varastossa" : "loppu");
     lista.appendChild(li);
   });
 
