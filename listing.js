@@ -21,6 +21,11 @@ function nayta() {
 
   lista.innerHTML = "";
   tulos.forEach(t => {
+    if (tulos.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "Ei hakua vastaavia tuotteita.";
+    lista.appendChild(li);
+}
     const li = document.createElement("li");
     li.textContent = t.nimi + ", " + t.hinta + "€, " + (t.varasto > 0 ? "varastossa " : "loppu");
     lista.appendChild(li);
