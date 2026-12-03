@@ -9,9 +9,9 @@ Selkeät ja helppolukuiset kotisivut. Vanhempien ihmisten pitäisi nähdä, mit�
 
 ## Sivut
 * index.html: etusivu ja lyhyt esittely
+* about.js
 * about.html: aukioloajat ja sijainti
 * listing.html: tuotteet ja sesonki
-* listing.js
 * contact.html: kysymyslomake
 * ai-log.md
 * listing.js
