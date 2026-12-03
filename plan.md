@@ -25,4 +25,5 @@ Teksti #301934, tausta #f8f5fa, korostus #c9971a
 2. Asiakkaan mukainen sisältö
 3. Validointi
 4. GitHub Pages käyttöön
-5. Commit tägätään E1
+5. Commit tägätään E1-E4
+6. API
