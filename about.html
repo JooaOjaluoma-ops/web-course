@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aukioloajat ja sijainti | Mäkelän Tilapuoti</title>
   <link rel="stylesheet" href="style.css">
+  <script src="about.js" defer></script>
 </head>
 <body>
   <header>
@@ -18,24 +19,17 @@
   </header>
   <main>
     <h1>Aukioloajat ja sijainti</h1>
-  <article>
-    <h2>Aukioloajat 'lokakuu - huhtikuu'</h2>
-    <ul>
-      <li>maanantai–perjantai: 10–17</li>
-      <li>lauantai: 10–14</li>
-      <li>sunnuntai: suljettu</li>
-    </ul>
-  </article>
-    <h2>Aukioloajat kesällä 'toukokuu - syyskuu'</h2>
-    <ul>
-      <li>Maanantai–perjantai: 9–18</li>
-      <li>Lauantai: 9–15</li>
-      <li>Sunnuntai: 11–15</li>
-    </ul>
-
+    <article>
+      <h2 id="yritys">Mäkelän Tilapuoti</h2>
+      <p id="yhteystiedot">Ladataan odota...</p>
+      <h2>Aukioloajat</h2>
+      <ul id="aukioloajat"></ul>
+      <h2>Kesän aukioloajat</h2>
+      <ul id="kesaukioloajat"></ul>
+    </article>
     <h2>Miten meidät löytää</h2>
-    <p>Tilapuoti on Kurikantien varrella, noin viiden kilometrin päässä Ilmajoen keskustasta. Tilan kyltti näkyy tien varressa.</p>
-    <p><a href="https://www.openstreetmap.org/search?query=Kurikantie%20Ilmajoki">Avaa kartta</a></p>
+    <p id="osoite"></p>
+    <p><a id="kartta" href="https://www.openstreetmap.org/search?query=Kurikantie%20Ilmajoki">Avaa kartta</a></p>
   </main>
   <footer>
     <p>Mäkelän Tilapuoti, Kurikantie, Ilmajoki</p>
