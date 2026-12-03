@@ -7,6 +7,7 @@ const lista = document.getElementById("lista");
 const tila = document.getElementById("tila");
 
 let tuotteet = [];
+let yritykset = 0;
 
 async function haeTuotteet() {
   tila.textContent = "Ladataan tuotteita...";
@@ -15,12 +16,18 @@ async function haeTuotteet() {
     const vastaus = await fetch(
       `${API}/items?customer=${CUSTOMER}&lang=fi`
     );
-
     if (vastaus.status === 429) {
-      const odotus = Number(vastaus.headers.get("Retry-After")) || 3;
-      await new Promise(resolve => setTimeout(resolve, odotus * 1000));
-      return haeTuotteet();
-    }
+    yritykset++;
+
+    if (yritykset > 3) {
+    throw new Error("Palvelin on liian kiireinen. Yritä myöhemmin uudelleen.");
+  }
+
+  const odotus = Number(vastaus.headers.get("Retry-After")) || 3;
+  await new Promise(resolve => setTimeout(resolve, odotus * 1000));
+  return haeTuotteet();
+}
+yritykset = 0;
 
     if (!vastaus.ok) {
       throw new Error("Tuotteiden lataaminen epäonnistui.");
@@ -34,7 +41,6 @@ async function haeTuotteet() {
     tila.textContent = "Virhe: " + virhe.message;
   }
 }
-
 function nayta() {
   const teksti = haku.value.toLowerCase();
 
@@ -45,13 +51,11 @@ function nayta() {
         ? (a.price ?? 0) - (b.price ?? 0)
         : a.name.localeCompare(b.name)
     );
-
   lista.innerHTML = "";
 
   if (tulos.length === 0) {
     lista.textContent = "Ei hakua vastaavia tuotteita.";
   }
-
   tulos.forEach(t => {
     const li = document.createElement("li");
 
@@ -59,15 +63,12 @@ function nayta() {
       t.name + " - " +
       (t.price == null ? "Hinta ei tiedossa" : t.price + " € / " + (t.unit || "")) +
       (t.stock_low ? " - VARASTOSSA VÄHÄN!" : "");
-
     lista.appendChild(li);
   });
-
   tila.textContent =
     "Näytetään " + tulos.length + "/" + tuotteet.length + " tuotetta";
 }
 
 haku.addEventListener("input", nayta);
 lajittelu.addEventListener("change", nayta);
-
 haeTuotteet();
