@@ -15,10 +15,10 @@ async function haeAsiakas() {
     document.getElementById("yritys").textContent = asiakas.company;
 
     document.getElementById("yhteystiedot").textContent =
-      "Yhteyshenkilö: " + (asiakas.contact || "Ei tiedossa");
+      "Yhteyshenkilö: " + asiakas.contact;
 
     document.getElementById("osoite").textContent =
-      asiakas.address || "Osoite on väärä";
+      "Osoite: " + asiakas.address;
 
     document.getElementById("kartta").href =
       "https://www.openstreetmap.org/search?query=" +
