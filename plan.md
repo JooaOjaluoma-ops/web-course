@@ -11,9 +11,10 @@ Selke채t ja helppolukuiset kotisivut. Vanhempien ihmisten pit채isi n채hd채, mit�
 * index.html: etusivu ja lyhyt esittely
 * about.html: aukioloajat ja sijainti
 * listing.html: tuotteet ja sesonki
+* listing.js
 * contact.html: kysymyslomake
 * ai-log.md
-* listin.js
+* listing.js
 * plan.md (t채m채)
 * style.css
 
