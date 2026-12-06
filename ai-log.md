@@ -1,5 +1,5 @@
 # Tekoäly työkalu
-Claude (Anthropic)
+Claude
 ChatGPT
 
 # Käyttö
@@ -23,3 +23,4 @@ ChatGPT
 - Osaan käyttää CSS kohtuullisen hyvin.
 - Opin käyttämään Javascriptiä ja listaamista.
 - Apin vähäinen käyttö.
+- Kahvila Kaarnan nettisivun syvempi katsominen
