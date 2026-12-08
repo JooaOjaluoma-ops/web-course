@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jooaojaluoma-ops.github.io/web-course/sitemap.xml
