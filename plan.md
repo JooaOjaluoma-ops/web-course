@@ -11,12 +11,18 @@ Selkeät ja helppolukuiset kotisivut. Vanhempien ihmisten pitäisi nähdä, mit�
 * index.html: etusivu ja lyhyt esittely
 * about.js
 * about.html: aukioloajat ja sijainti
+* listing.js
 * listing.html: tuotteet ja sesonki
 * contact.html: kysymyslomake
-* ai-log.md
-* listing.js
+* ai-log.md: Tekoälyn käytöstäni
 * plan.md (tämä)
 * style.css
+* robots.txt
+* sitemap.xml
+* 404.html
+* apple-touch-icon.png
+* favicon.ico
+* favicon.svg
 
 ## Värit
 Teksti #301934, tausta #f8f5fa, korostus #c9971a
@@ -28,3 +34,4 @@ Teksti #301934, tausta #f8f5fa, korostus #c9971a
 4. GitHub Pages käyttöön
 5. Commit tägätään E1-E4
 6. API
+7. Mäkelön Tilapuoti logo ja kuva
