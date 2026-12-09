@@ -14,7 +14,7 @@ function haeLuetut() {
 }
 
 function tallennaLuettu(id) {
-  const luetut = heaLuetut();
+  const luetut = haeLuetut();
   if (!luetut.includes(id)) {
     luetut.push(id);
     try {
@@ -31,7 +31,7 @@ function muotoilePaiva(paiva) {
   return Number (osat[2]) + "." + Number(osat[1]) + "." + osat[0];
 }
 
-function merkitseLuetuksi(uutinen, nappi {
+function merkitseLuetuksi(uutinen, nappi) {
   uutinen.dataset.read = "true";
   nappi.textContent = "Luettu";
   nappi.setAttribute("aria-pressed", "true");
