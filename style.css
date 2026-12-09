@@ -94,3 +94,25 @@ button {
   main > h1, main > p, .laaja { grid-column: 1 / -1; }
   article { margin-bottom: 0; }
 }
+
+#news time {
+  display: block;
+  font-weight: bold;
+}
+
+#news article {
+  display: block;
+  font-weight: bold;
+}
+
+#news article {
+  margin-bottom: var(--space-m, 1rem);
+}
+
+#news article[data-read="true"] {
+  opacity: 0.7;
+}
+
+#news-status:empty {
+  display: none;
+}
