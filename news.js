@@ -20,7 +20,6 @@ function tallennaLuettu(id) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(luetut));
     } catch (virhe) {
-    }
   }
 }
 
