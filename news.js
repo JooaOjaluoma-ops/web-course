@@ -1,4 +1,4 @@
-const API_URL = "https://vectorsigma.org/briefer/api/v1/news?customer=36&lang=fi";
+const API_URL = "https://vectorsigma.org/briefer/api/v1/news?customer=1&lang=fi";
 const STORAGE_KEY = "luetut-uutiset";
 
 const tila = document.getElementById("news-status");
