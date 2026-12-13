@@ -80,7 +80,7 @@ button {
   cursor: pointer;
 }
 
-{
+#valmis {
   font-weight: bold;
   border: 2px solid var(--text);
   border-left: 8px solid var(--accent);
