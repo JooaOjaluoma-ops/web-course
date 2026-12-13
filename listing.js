@@ -7,66 +7,86 @@ const lista = document.getElementById("lista");
 const tila = document.getElementById("tila");
 
 let tuotteet = [];
-let yritykset = 0;
+
+async function haeSivu(osoite) {
+  for (let yritys = 0; yritys < 4; yritys++) {
+    const vastaus = await fetch(osoite);
+
+    if (vastaus.status === 429) {
+      const odotus = Number(vastaus.headers.get("Retry-After")) || 3;
+      tila.textContent = "Palvelin on kiireinen, yritetään hetken päästä uudelleen...";
+      await new Promise(resolve => setTimeout(resolve, odotus * 1000));
+      continue;
+    }
+
+    if (!vastaus.ok) {
+      throw new Error("Tuotteiden lataaminen epäonnistui.");
+    }
+    return vastaus.json();
+  }
+  throw new Error("Palvelin on liian kiireinen. Yritä myöhemmin uudelleen.");
+}
 
 async function haeTuotteet() {
   tila.textContent = "Ladataan tuotteita...";
 
   try {
-    const vastaus = await fetch(
-      `${API}/items?customer=${CUSTOMER}&lang=fi`
-    );
-    if (vastaus.status === 429) {
-    yritykset++;
+    const kaikki = [];
+    let kursori = null;
+    let sivuja = 0;
 
-    if (yritykset > 3) {
-    throw new Error("Palvelin on liian kiireinen. Yritä myöhemmin uudelleen.");
-  }
+    do {
+      let osoite = `${API}/items?customer=${CUSTOMER}&lang=fi`;
+      if (kursori) {
+        osoite += "&cursor=" + encodeURIComponent(kursori);
+      }
+      const data = await haeSivu(osoite);
+      kaikki.push(...(data.items || []));
+      kursori = data.next || null;
+      sivuja++;
+    } while (kursori && sivuja < 50);
 
-  const odotus = Number(vastaus.headers.get("Retry-After")) || 3;
-  await new Promise(resolve => setTimeout(resolve, odotus * 1000));
-  return haeTuotteet();
-}
-yritykset = 0;
-
-    if (!vastaus.ok) {
-      throw new Error("Tuotteiden lataaminen epäonnistui.");
-    }
-
-    const data = await vastaus.json();
-    tuotteet = data.items || [];
+    tuotteet = kaikki;
     nayta();
-
   } catch (virhe) {
     tila.textContent = "Virhe: " + virhe.message;
   }
 }
+
+function nimi(t) {
+  return t.name || "Nimetön tuote";
+}
+
 function nayta() {
   const teksti = haku.value.toLowerCase();
 
   const tulos = tuotteet
-    .filter(t => t.name.toLowerCase().includes(teksti))
+    .filter(t => nimi(t).toLowerCase().includes(teksti))
     .sort((a, b) =>
       lajittelu.value === "hinta"
         ? (a.price ?? 0) - (b.price ?? 0)
-        : a.name.localeCompare(b.name)
+        : nimi(a).localeCompare(nimi(b), "fi")
     );
-  lista.innerHTML = "";
+
+  lista.textContent = "";
 
   if (tulos.length === 0) {
-    lista.textContent = "Ei hakua vastaavia tuotteita.";
+    const li = document.createElement("li");
+    li.textContent = "Ei hakua vastaavia tuotteita.";
+    lista.appendChild(li);
   }
+
   tulos.forEach(t => {
     const li = document.createElement("li");
+    const hinta = t.price == null
+      ? "Hinta ei tiedossa"
+      : t.price + " €" + (t.unit ? " / " + t.unit : "");
 
-    li.textContent =
-      t.name + " - " +
-      (t.price == null ? "Hinta ei tiedossa" : t.price + " € / " + (t.unit || "")) +
-      (t.stock_low ? " - VARASTOSSA VÄHÄN!" : "");
+    li.textContent = nimi(t) + " - " + hinta + (t.stock_low ? " - VARASTOSSA VÄHÄN!" : "");
     lista.appendChild(li);
   });
-  tila.textContent =
-    "Näytetään " + tulos.length + "/" + tuotteet.length + " tuotetta";
+
+  tila.textContent = "Näytetään " + tulos.length + "/" + tuotteet.length + " tuotetta";
 }
 
 haku.addEventListener("input", nayta);
