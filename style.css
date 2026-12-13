@@ -116,3 +116,23 @@ button {
 #news-status:empty {
   display: none;
 }
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  color: #301934;
+  background: #c9971a;
+  border: 2px solid #301934;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+main:focus {
+  outline: none;
+}
