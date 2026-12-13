@@ -48,7 +48,8 @@ nav a:hover, nav a[aria-current] { border-color: var(--accent); }
 
 main { max-width: 65ch; margin: 0 auto; padding: 2rem var(--space); }
 
-article {
+#valmis {
+  font-weight: bold;
   border: 2px solid var(--text);
   border-left: 8px solid var(--accent);
   border-radius: var(--radius);
@@ -99,10 +100,7 @@ button {
   display: block;
   font-weight: bold;
 }
-
-#news article {
-  display: block;
-  font-weight: bold;
+#news article { margin-bottom: var(--space-m, 1rem); }
 }
 
 #news article {
