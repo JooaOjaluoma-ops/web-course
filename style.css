@@ -101,7 +101,6 @@ button {
   font-weight: bold;
 }
 #news article { margin-bottom: var(--space-m, 1rem); }
-}
 
 #news article {
   margin-bottom: var(--space-m, 1rem);
