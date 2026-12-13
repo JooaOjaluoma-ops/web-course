@@ -136,3 +136,40 @@ button {
 main:focus {
   outline: none;
 }
+
+.virhe {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  color: #8a1c1c;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-width: 5px;
+}
+
+#valmis:empty {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+[popover] {
+  max-width: 30rem;
+  padding: 1rem;
+  color: #301934;
+  background: #f8f5fa;
+  border: 3px solid #301934;
+  border-radius: 0.75rem;
+}
+
+[popover]::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  .virhe {
+    color: #ffb3b3;
+  }
+}
