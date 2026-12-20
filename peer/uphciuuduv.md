@@ -5,12 +5,6 @@ Testattu 13.12; läppäri ja Firefox
 ## 1. Ensivilkaisu
 Yritys tarjoaa rantasauna vuokraamista illaksi. 
 
-## Tehtävät
-2 Käytännöt: [tehty/ei tehty], [m:ss]. [Mitä tapahtui.]
-3 Valitse: [tehty/ei tehty], [m:ss]. [Mitä tapahtui.]
-4 Kysy: [tehty/ei tehty], [m:ss]. [Mitä tapahtui.]
-5 Puhelimella: [tehty/ei tehty], [m:ss]. [Mitä tapahtui.]
-
 ## Löydökset (vakavin ensin)
 
 ### 1. Saman saunan nimi vaihtelee sivuilta toiselle (vakavuus 3, heuristiikka 4)
