@@ -1,0 +1,45 @@
+# Vertaiskäytettävyystesti: uwg850i7vz
+
+Testattu 20.12, läppäri, Firefox
+
+## 1. Ensivilkaisu
+Antikvariaatti, jossa myydään käytettyjä kirjoja ja niitä voi löytää helposti.
+
+## Löydökset (vakavin ensin)
+
+### 1. Kysymistä ei voi viedä loppuun asti (vakavuus 4, heuristiikka 3)
+Kirjatoive-sivulla lukee, ettei lomakkeen lähetys ole vielä käytössä: "Tarkista toive" näyttää vain yhteenvedon, eikä tietoja lähetetä antikvariaatille. Sivusto kertoo sen kyllä, mutta vasta lomakkeen yläpuolella olevan pitkän tekstin keskellä. Lisäksi en löytänyt mistään sivulta puhelinnumeroa tai sähköpostiosoitetta, joten kirjaa ei voinut kysyä muullakaan tavalla. Ainoa tapa kysyä ei toiminut.
+Ehdotus: kerro lähetyksen puuttumisesta selvästi lomakkeen alussa ja lisää vaihtoehtoinen yhteystieto.
+
+### 2. Logo ei erotu taustasta (vakavuus 3, heuristiikka 8)
+Logo on tummanvihreä ja kultainen tummanvihreällä taustalla, joten se ei erotu ja jää huomaamatta. Sivuston nimi näkyy kyllä otsikossa, mutta logo ei tue sitä.
+Ehdotus: vaaleampi logo tai vaaleampi tausta logon alla.
+
+### 3. Sama otsikko toistuu, rivejä on vaikea erottaa (vakavuus 3, heuristiikka 2)
+Kirjavalikoiman alussa on useita rivejä, joissa nimi on sama ("A Northern Lake"), ja ne eroavat vain kirjailijan, kunnon ja hinnan perusteella (esimerkiksi 4,50 €, 6,50 €, 33,90 €). Listassa on 240 kirjaa, ja näkyvillä on 20. [Kirjoita, miten sait nähdä loput, tai että et löytänyt tapaa.]
+Ehdotus: kirjan nimi, kirjailija ja hinta samalle riville tai korttiin, ja selkeä "Näytä lisää" -painike.
+
+### 4. Pieni tekstikoko (vakavuus 2, heuristiikka 8)
+Leipäteksti, lomakkeen selitteet ja valikko ovat hyvin pieniä, erityisesti etusivun pitkä kappale ja valikko. Lukeminen vaatii vaivaa.
+Ehdotus: isompi perusfontti, esimerkiksi 18 px.
+
+### 5. Valikko ei korosta etusivua (vakavuus 2, heuristiikka 1)
+Muilla sivuilla nykyinen sivu näkyy valikossa tummennettuna, mutta etusivulla mikään linkki ei korostu. En olisi tiennyt valikosta, missä olen.
+Ehdotus: korosta etusivu samalla tavalla kuin muut.
+
+### 6. Lomakkeen asettelu on epäsiisti (vakavuus 2, heuristiikka 4)
+Kentät ovat eri levyisiä ja eri korkeudella selitteisiin nähden, ja lisätietokentän tekstialue on erillään selitteestään. Lomake ei näytä yhtenäiseltä, ja siitä on vaikea hahmottaa kokonaisuutta.
+Ehdotus: selitteet kenttien yläpuolelle ja kentät samanlevyisiksi.
+
+### 7. Pieniä asioita (vakavuus 1, heuristiikka 1)
+Tietoja meistä -sivulle jää näkyviin tilaviesti "Myymälän tiedot ladattu." latauksen jälkeen, vaikka se ei auta käyttäjää.
+
+## Mikä toimi
+- Valikon linkit veivät oikeille sivuille ja sivut latautuivat
+- Kirjavalikoiman haku toimi nimellä ja kirjailijalla
+- Lomake huomautti puuttuvasta sähköpostista sekä puuttuvasta kirjan nimestä ja kirjailijasta
+- Aukioloajat ja osoite löytyivät helposti
+- Kirjan kunto ja hinta näkyivät jokaisen kirjan yhteydessä
+
+## Muuta huomattua
+- Sivusto vaikuttaa olevan erittäin simppeli, jonka kautta kuka tahansa iäkäs tai nuori voi sitä käyttää.
